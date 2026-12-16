@@ -11,7 +11,7 @@ body { background: var(--bg); color: var(--ink); font-family: system-ui, -apple-
 .panel.wide { width: min(880px, 100%); }
 .panel h2 { margin: 6px 0 14px; font-size: 22px; letter-spacing: .02em; }
 .hero h1 { margin: 6px 0 4px; font-size: clamp(26px, 6vw, 40px); line-height: 1.05; letter-spacing: .04em; font-weight: 800; }
-.hero h1 small { color: var(--acc); font-size: .62em; }
+.hero h1 small { color: var(--acc); font-size: .62em; white-space: nowrap; }
 .hero p { margin: 0 0 18px; color: var(--mut); }
 .eyebrow { font-size: 11px; letter-spacing: .24em; color: var(--acc); }
 .topbar { display: flex; gap: 10px; align-items: center; justify-content: flex-end; min-height: 40px; margin-bottom: 8px; flex-wrap: wrap; }

@@ -16,8 +16,6 @@ function seatGeometry(table: boolean): THREE.BufferGeometry {
   const w: RGB = [1, 1, 1], d: RGB = [0.5, 0.5, 0.5];
   mb.box(0, 0.42, 0.02, 0.44, 0.07, 0.4, 0, w); // cushion
   mb.box(0, 0.74, -0.2, 0.44, 0.52, 0.06, 0, w); // back
-  mb.box(-0.235, 0.55, 0, 0.03, 0.04, 0.34, 0, d); // arm rests
-  mb.box(0.235, 0.55, 0, 0.03, 0.04, 0.34, 0, d);
   mb.box(0, 0.2, -0.05, 0.05, 0.4, 0.05, 0, d); // pedestal
   if (table) mb.box(0, 0.78, 0.5, 0.5, 0.03, 0.26, 0, [0.85, 0.85, 0.85]);
   return mb.geometry();

@@ -7,6 +7,8 @@ const ICONS = {
   view: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg>',
 };
 
+const cap = (el: HTMLElement, id: number) => { try { el.setPointerCapture(id); } catch { /* synthetic or released pointer */ } };
+
 /**
  * Left virtual joystick + right-hand look drag + buttons. Pointer Events with per-pointer
  * tracking so joystick, look drag and buttons work simultaneously (multi-touch). No Pointer Lock.
@@ -45,7 +47,7 @@ export class TouchControls {
     const R = 56;
     on(left, "pointerdown", (e) => {
       if (this.joyId !== null) return;
-      e.preventDefault(); this.joyId = e.pointerId; left.setPointerCapture(e.pointerId);
+      e.preventDefault(); this.joyId = e.pointerId; cap(left, e.pointerId);
       this.joyOrigin = { x: e.clientX, y: e.clientY };
       this.stick.style.display = "block";
       this.stick.style.left = `${e.clientX - left.getBoundingClientRect().left - 60}px`;
@@ -71,7 +73,7 @@ export class TouchControls {
     on(left, "pointerup", endJoy); on(left, "pointercancel", endJoy);
     on(right, "pointerdown", (e) => {
       if (this.lookId !== null) return;
-      e.preventDefault(); this.lookId = e.pointerId; right.setPointerCapture(e.pointerId);
+      e.preventDefault(); this.lookId = e.pointerId; cap(right, e.pointerId);
       this.lastLook = { x: e.clientX, y: e.clientY };
     });
     on(right, "pointermove", (e) => {
@@ -84,7 +86,7 @@ export class TouchControls {
     on(right, "pointerup", endLook); on(right, "pointercancel", endLook);
     el.querySelectorAll<HTMLButtonElement>(".tc-btn").forEach((b) => {
       on(b, "pointerdown", (e) => {
-        e.preventDefault(); e.stopPropagation(); b.setPointerCapture(e.pointerId);
+        e.preventDefault(); e.stopPropagation(); cap(b, e.pointerId);
         b.classList.add("down");
         if (b.dataset.act) this.edges.push(`touch:${b.dataset.act}`);
         if (b.dataset.hold === "run") { this.runBtn = true; this.run = true; }

@@ -1,6 +1,24 @@
-# MarchOne
+# GOCHEOK SKY DOME : TOUR (MarchOne)
 
-GL Account 로그인만 있는 최소 서비스.
+비공식 팬 프로젝트 — 고척 스카이돔을 걸어서 탐험하는 웹 3D 게임. KBO·키움 히어로즈·서울시설공단과 무관하며 외부 로고/사진/모델은 쓰지 않았습니다(모든 모델은 코드로 생성). 실제 구장과 다를 수 있는 게임용 근사 모델입니다.
+
+- 자유 탐험 / 가상 그라운드 투어 / 좌석 체험 / 포토 모드 / Game Day(프로토타입)
+- 1·3인칭, WASD·달리기·점프·계단·충돌(Rapier), 터치(가상 조이스틱)·게임패드, 캐릭터(이름·등번호·유니폼) 저장
+- 문서: `docs/REFERENCE.md`(출처) · `docs/STADIUM_SPEC.md`(실측/추정 구분) · `docs/ARCHITECTURE.md` · `docs/PERFORMANCE.md`
+- 로그인(GL 계정)은 메뉴의 버튼을 눌러야 시작합니다. 비로그인으로도 플레이할 수 있습니다.
+
+```bash
+npm run dev        # 개발 서버
+npm run build      # dist/client 정적 빌드
+npm test           # 단위 테스트(vitest)
+npm run test:e2e   # Playwright (데스크톱 + 모바일 뷰포트)
+```
+조작: WASD 이동 · Shift 달리기 · Space 점프 · E 상호작용/일어나기 · V 시점 · P 포토 · Esc 일시정지.
+
+---
+# MarchOne 서비스 (기존)
+
+GL Account 로그인 서비스.
 
 - Live: https://marchone.officialgl.com
 - Stack: Cloudflare Workers (Hono) + Static Assets (React) · D1(기존 데이터베이스 유지용)

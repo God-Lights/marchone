@@ -26,7 +26,7 @@ export const GROUND_Y = 5.5; // == L1.y, asserted in tests
 /** Exterior wall radius from CENTER. [E] */
 export const WALL_R = 122;
 /** Roof spring height at the wall (above field). [E] */
-export const ROOF_EDGE_Y = 34;
+export const ROOF_EDGE_Y = 26;
 export const FRONT_OFFSET = 3.5; // stand front wall distance from the playing area outline [E]
 
 export function fenceRadius(theta: number): number {

@@ -1,4 +1,4 @@
-import { BASES, CENTER, FIELD, GROUND_Y, OUTLINE, WALL_R, toPolar } from "../data/stadium";
+import { BASES, CENTER, FIELD, FRONT_OFFSET, GROUND_Y, OUTLINE, WALL_R, outlineSignedDist, toPolar } from "../data/stadium";
 import type { SeatTable } from "../stadium/seating/layout";
 import { SEAT_HEX } from "./palette";
 import { ICON } from "./icons";
@@ -13,7 +13,7 @@ const my = (z: number) => MAP / 2 - ((z - CENTER.z) / EXTENT) * (MAP / 2);
 export function floorOf(x: number, y: number, z: number): string {
   const { r } = toPolar(x, z);
   if (r > WALL_R + 0.5) return "외부";
-  if (y < 1.6) return "그라운드";
+  if (y < 1.6 && outlineSignedDist(x, z) < FRONT_OFFSET - 0.4) return "그라운드";
   if (y < GROUND_Y - 0.3) return "1층(하단)";
   if (y < 9.2) return y < GROUND_Y + 0.7 ? "1층 콩코스" : "2층";
   if (y < 13.2) return "3층";

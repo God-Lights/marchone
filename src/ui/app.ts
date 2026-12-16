@@ -210,8 +210,9 @@ export function mountApp(root: HTMLElement): () => void {
     // seats
     screens.querySelectorAll<HTMLInputElement>("[data-f]").forEach((el) => el.addEventListener("change", () => {
       const f = el.dataset.f!;
-      if (f === "section") { seatPick = { section: Number(el.value), row: 1, num: 1 }; } else if (f === "row") seatPick.row = Number(el.value); else seatPick.num = Number(el.value);
-      render();
+      if (f === "section") { seatPick = { section: Number(el.value), row: 1, num: 1 }; render(); }
+      else if (f === "row") { seatPick.row = Number(el.value); render(); }
+      else seatPick.num = Number(el.value); // no re-render: it would swallow the click that caused the blur
     }));
     // character
     const upd = (patch: Partial<Profile>, rerender = false) => {

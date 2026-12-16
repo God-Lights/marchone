@@ -38,7 +38,7 @@ export function buildScoreboard(): Scoreboard {
   group.name = "scoreboard";
   let state = { ...DEFAULT_SCORE };
   const texture = textTexture(2048, 512, (g, w, h) => draw(g, w, h, state));
-  const W = 46, H = 12, cy = 21;
+  const W = 46, H = 11, cy = 19;
   const R = WALL_R - 2.2; // against the centre-field wall
   const cx = CENTER.x, cz = CENTER.z + R;
   const screen = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: texture, toneMapped: false }));

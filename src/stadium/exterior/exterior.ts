@@ -17,8 +17,10 @@ function signTex(text: string, sub: string, w = 1024, h = 256, bg = "#5e0d27"): 
     g.fillStyle = bg; g.fillRect(0, 0, w, h);
     g.strokeStyle = "#f3d7de"; g.lineWidth = 8; g.strokeRect(10, 10, w - 20, h - 20);
     g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
-    g.font = `bold ${sub ? 110 : 130}px sans-serif`; g.fillText(text, w / 2, sub ? h * 0.4 : h / 2);
-    if (sub) { g.font = "bold 52px sans-serif"; g.fillStyle = "#f3d7de"; g.fillText(sub, w / 2, h * 0.76); }
+    const fit = (px: number, maxW: number) => { while (px > 16) { g.font = `bold ${px}px sans-serif`; if (g.measureText(text).width <= maxW) break; px -= 4; } return px; };
+    fit(Math.min(sub ? 110 : 130, h * 0.62), w - 60);
+    g.fillText(text, w / 2, sub ? h * 0.4 : h / 2);
+    if (sub) { let sp = 52; while (sp > 14) { g.font = `bold ${sp}px sans-serif`; if (g.measureText(sub).width <= w - 60) break; sp -= 2; } g.fillStyle = "#f3d7de"; g.fillText(sub, w / 2, h * 0.76); }
   });
 }
 export function signMesh(text: string, sub: string, w: number, h: number, bg?: string): THREE.Mesh {
