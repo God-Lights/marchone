@@ -99,7 +99,11 @@ test.describe("gameplay", () => {
     await expect(page.getByRole("button", { name: /PNG 저장/ })).toBeVisible();
     const dl = page.waitForEvent("download");
     await page.getByRole("button", { name: /PNG 저장/ }).click();
-    expect((await dl).suggestedFilename()).toMatch(/\.png$/);
+    const d = await dl;
+    expect(d.suggestedFilename()).toMatch(/\.png$/);
+    const path = await d.path();
+    const { statSync } = await import("node:fs");
+    expect(statSync(path!).size).toBeGreaterThan(20_000); // not a blank capture
     await page.keyboard.press("Escape");
     await waitFor(page, (s) => !s.photo, 5_000);
   });

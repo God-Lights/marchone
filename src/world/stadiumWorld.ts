@@ -12,6 +12,7 @@ import { buildRoof, type Roof } from "../stadium/roof/roof";
 import { buildExterior } from "../stadium/exterior/exterior";
 import { buildConcourse, buildStructures } from "../stadium/concourse/concourse";
 import { CENTER, GROUND_Y } from "../data/stadium";
+import { applyModelOverrides } from "./models";
 
 export interface StadiumWorld {
   group: THREE.Group;
@@ -69,6 +70,8 @@ export async function buildStadium(progress: (p: number, label: string) => void)
   const st = buildStructures();
   group.add(st.group); collision.merge(st.collision);
 
+  progress(0.93, "모델 확인");
+  await applyModelOverrides(group, collision);
   progress(0.95, "마무리");
   await tick();
   void CENTER; void GROUND_Y;

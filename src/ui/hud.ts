@@ -4,7 +4,7 @@ import { SEAT_HEX } from "./palette";
 import { ICON } from "./icons";
 import { DEG } from "../utils/math";
 
-export interface HudCallbacks { pause(): void; photo(): void; view(): void; stand(): void; shot(): void; exitPhoto(): void; interact(): void }
+export interface HudCallbacks { pause(): void; photo(): void; view(): void; stand(): void; shot(): void; exitPhoto(): void; interact(): void; hideHud(): void; showHud(): void; vert(v: number): void }
 
 const MAP = 168, EXTENT = 135;
 const mx = (x: number) => MAP / 2 - ((x - CENTER.x) / EXTENT) * (MAP / 2);
@@ -63,9 +63,13 @@ export class Hud {
       <div class="hud-photo" hidden>
         <label>FOV <input type="range" min="20" max="100" value="60" data-k="photofov" /></label>
         <button class="btn" data-a="shot">${ICON.download}<span>PNG 저장</span></button>
+        <button class="btn ghost" data-a="hideHud" data-testid="photo-hide">${ICON.close}<span>HUD 숨김</span></button>
+        <button class="btn ghost" data-hold="1" data-v="1" aria-label="상승">${ICON.stand}<span>상승</span></button>
+        <button class="btn ghost" data-hold="1" data-v="-1" aria-label="하강">${ICON.download}<span>하강</span></button>
         <button class="btn ghost" data-a="exitPhoto">${ICON.close}<span>나가기</span></button>
-        <span class="photo-hint">WASD 이동 · Q/E 상하 · Shift 빠르게 · 드래그로 시점 · H HUD 숨김</span>
+        <span class="photo-hint">WASD/조이스틱 이동 · Q/E 상하 · Shift 빠르게 · 드래그로 시점 · H HUD 숨김</span>
       </div>
+      <button class="icon-btn hud-restore" data-a="showHud" data-testid="hud-restore" aria-label="HUD 보이기">${ICON.camera}</button>
       <div class="hud-notice">비공식 팬 프로젝트 · KBO/키움 히어로즈와 무관</div>`;
     host.appendChild(this.el);
     this.top = this.el.querySelector(".hud-top")!;
@@ -75,6 +79,12 @@ export class Hud {
     this.seatBox = this.el.querySelector(".hud-seat")!; this.toastEl = this.el.querySelector(".hud-toast")!;
     this.photoBar = this.el.querySelector(".hud-photo")!; this.notice = this.el.querySelector(".hud-notice")!;
     this.mapBg = this.renderMapBackground(seats);
+    this.el.querySelectorAll<HTMLElement>("[data-hold]").forEach((b) => {
+      const v = Number(b.dataset.v);
+      const down = (e: Event) => { e.preventDefault(); this.cb.vert(v); };
+      const up = () => this.cb.vert(0);
+      b.addEventListener("pointerdown", down); b.addEventListener("pointerup", up); b.addEventListener("pointercancel", up); b.addEventListener("pointerleave", up);
+    });
     this.el.querySelectorAll<HTMLElement>("[data-a]").forEach((b) => {
       b.addEventListener("click", (e) => { e.stopPropagation(); (this.cb as unknown as Record<string, () => void>)[b.dataset.a!]!(); });
     });

@@ -56,6 +56,7 @@ export class Game {
   private scoreT = 0;
   private lookSeat = new THREE.Vector3();
   frames = 0;
+  private photoVert = 0;
 
   private constructor(readonly host: HTMLElement, readonly canvas: HTMLCanvasElement, stadium: StadiumWorld, phys: PhysicsWorld) {
     this.settings = loadSettings();
@@ -104,6 +105,7 @@ export class Game {
     this.hud = new Hud(host, {
       pause: () => this.requestPause(), photo: () => this.togglePhoto(), view: () => this.toggleView(), stand: () => this.stand(),
       shot: () => this.screenshot(), exitPhoto: () => this.togglePhoto(), interact: () => this.interact(),
+      hideHud: () => this.hud.setHidden(true), showHud: () => this.hud.setHidden(false), vert: (v) => { this.photoVert = v; },
     }, stadium.seats);
     this.hud.photoFovInput().addEventListener("input", (e) => this.rig.setFov(Number((e.target as HTMLInputElement).value)));
     this.resizeObs = new ResizeObserver(() => this.resize());
@@ -252,7 +254,8 @@ export class Game {
       this.hud.setPhoto(false);
       this.rig.setFov(this.settings.fov);
     }
-    this.input.touch?.setVisible(this.input.usingTouch && !this.photo);
+    this.photoVert = 0;
+    this.input.touch?.setVisible(this.input.usingTouch); // joystick + look stay active in photo mode
   }
   screenshot() {
     this.renderer.render(this.scene, this.rig.camera);
@@ -285,13 +288,13 @@ export class Game {
     if (inp.consume("ToggleView")) this.toggleView();
     if (inp.consume("Photo")) this.togglePhoto();
     if (inp.consume("Pause")) { this.requestPause(); return; }
-    if (inp.held("KeyH") && this.photo) this.hud.setHidden(!this.hud.hidden);
+    if (inp.consume("HideHud") && this.photo) this.hud.setHidden(!this.hud.hidden);
     const interact = inp.consume("Interact");
     const jump = inp.consume("Jump") || (inp.held("Space") && this.player.grounded);
     this.rig.applyLook(look.x, look.y, this.settings.sensitivity, this.settings.invertY);
 
     if (this.photo) {
-      const mv = { x: inp.moveX, z: inp.moveZ, y: (inp.held("KeyE") ? 1 : 0) - (inp.held("KeyQ") ? 1 : 0) };
+      const mv = { x: inp.moveX, z: inp.moveZ, y: (inp.held("KeyE") ? 1 : 0) - (inp.held("KeyQ") ? 1 : 0) + this.photoVert };
       this.rig.updatePhoto(dt, mv, inp.run);
       this.avatar.update(dt, "idle", 0);
       this.finishFrame(dt, now);

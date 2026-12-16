@@ -93,7 +93,7 @@ export class Input {
   /** True once per press. Names: Jump, Interact, ToggleView, Photo, Pause, Up, Down. */
   consume(name: string): boolean {
     const codes: Record<string, string[]> = {
-      Jump: ["Space"], Interact: ["KeyE", "KeyF"], ToggleView: ["KeyV"], Photo: ["KeyP"], Pause: ["Tab"], Map: ["KeyM"],
+      Jump: ["Space"], Interact: ["KeyE", "KeyF"], ToggleView: ["KeyV"], Photo: ["KeyP"], Pause: ["Tab"], Map: ["KeyM"], HideHud: ["KeyH"],
     };
     let hit = false;
     for (const c of codes[name] ?? []) if (this.edges.delete(c)) hit = true;

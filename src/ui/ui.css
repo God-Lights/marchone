@@ -42,8 +42,10 @@ body { background: var(--bg); color: var(--ink); font-family: system-ui, -apple-
 .load-label { color: var(--mut); font-size: 13px; min-height: 18px; }
 .credits p { line-height: 1.6; font-size: 14px; }
 /* ---------------- HUD ---------------- */
-.hud { position: absolute; inset: 0; pointer-events: none; font-size: 14px; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
-.hud.hidden { display: none; }
+.hud { position: absolute; inset: 0; z-index: 5; pointer-events: none; font-size: 14px; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.hud.hidden > :not(.hud-restore) { display: none !important; }
+.hud-restore { position: absolute; pointer-events: auto; top: 12px; right: 12px; opacity: .55; }
+.hud:not(.hidden) .hud-restore { display: none; }
 .hud > * { position: absolute; } .hud button, .hud input, .hud .hud-map { pointer-events: auto; }
 .hud-loc { top: 12px; left: 12px; background: rgba(20,6,12,.62); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; backdrop-filter: blur(4px); max-width: 55vw; }
 .hud-place { font-weight: 700; } .hud-floor { color: var(--acc); font-size: 12px; margin-top: 2px; }
