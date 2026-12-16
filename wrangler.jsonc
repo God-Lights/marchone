@@ -17,12 +17,10 @@
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*", "/auth/*"]
   },
-  // IDs are omitted on purpose: wrangler auto-provisions these on first deploy.
+  // Kept only so migrations keep applying to the existing database.
   "d1_databases": [
     { "binding": "DB", "database_name": "marchone-db", "migrations_dir": "migrations" }
   ],
-  "kv_namespaces": [{ "binding": "CACHE" }],
-  "r2_buckets": [{ "binding": "ASSETS_BUCKET", "bucket_name": "marchone-assets" }],
-  "ai": { "binding": "AI" },
-  "triggers": { "crons": ["0 3 * * *", "*/5 * * * *"] }
+  // Explicitly empty so the previous cron schedules are removed on deploy.
+  "triggers": { "crons": [] }
 }
