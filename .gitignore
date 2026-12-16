@@ -5,3 +5,5 @@ dist
 .env
 worker-configuration.d.ts
 *.log
+test-results
+playwright-report

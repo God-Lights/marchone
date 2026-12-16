@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "note": "Game approximation of Gocheok Sky Dome seating. Section names follow public seat-map categories (sisul.or.kr); angles, row counts and numbering are estimates. phi = degrees from center field, + toward 3B/LF side. 'mirror' creates the 1B/RF twin; 'sides' limits to one side.",
+  "pitch": 0.5,
+  "sections": [
+    { "key": "TBL1", "name": "1층 테이블석", "tier": "T1", "rows": [0, 2], "phi": [100, 178], "split": 4, "kind": "table", "mirror": true },
+    { "key": "BUR1", "name": "내야 버건디석", "tier": "T1", "rows": [3, 8], "phi": [136, 178], "split": 2, "kind": "burgundy", "mirror": true },
+    { "key": "DBU1", "name": "내야 다크버건디석", "tier": "T1", "rows": [3, 8], "phi": [100, 136], "split": 2, "kind": "darkBurgundy", "mirror": true },
+    { "key": "FAM1", "name": "패밀리석", "tier": "T1", "rows": [0, 8], "phi": [64, 98], "split": 2, "kind": "family", "sides": [-1] },
+    { "key": "OFL1", "name": "외야 지정석", "tier": "T1", "rows": [0, 8], "phi": [64, 98], "split": 2, "kind": "outfield", "sides": [1] },
+    { "key": "OUT1", "name": "외야 지정석", "tier": "T1", "rows": [0, 8], "phi": [2, 62], "split": 4, "kind": "outfield", "mirror": true },
+    { "key": "TBL2", "name": "2층 테이블석", "tier": "T2", "rows": [0, 6], "phi": [120, 178], "split": 3, "kind": "table", "mirror": true },
+    { "key": "RES2", "name": "2층 지정석", "tier": "T2", "rows": [0, 6], "phi": [91.5, 116.5], "split": 1, "kind": "reserved", "mirror": true },
+    { "key": "RSM2", "name": "2층 외야 지정석", "tier": "T2", "rows": [0, 6], "phi": [64, 88.5], "split": 1, "kind": "outfield", "mirror": true },
+    { "key": "RES3", "name": "3층 지정석", "tier": "T3", "rows": [0, 5], "phi": [120, 178], "split": 3, "kind": "reserved", "mirror": true },
+    { "key": "RSI3", "name": "3층 지정석", "tier": "T3", "rows": [0, 5], "phi": [91.5, 116.5], "split": 1, "kind": "reserved", "mirror": true },
+    { "key": "RSM3", "name": "3층 외야 지정석", "tier": "T3", "rows": [0, 5], "phi": [64, 88.5], "split": 1, "kind": "outfield", "mirror": true },
+    { "key": "RES4", "name": "4층 지정석", "tier": "T4", "rows": [0, 3], "phi": [120, 178], "split": 3, "kind": "reserved", "mirror": true },
+    { "key": "RSI4", "name": "4층 지정석", "tier": "T4", "rows": [0, 3], "phi": [91.5, 116.5], "split": 1, "kind": "reserved", "mirror": true }
+  ]
+}
