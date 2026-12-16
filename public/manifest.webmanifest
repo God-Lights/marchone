@@ -1,10 +1,18 @@
 {
-  "name": "MarchOne",
-  "short_name": "MarchOne",
-  "description": "행진으로 세계일주",
+  "name": "GOCHEOK SKY DOME : TOUR",
+  "short_name": "Gocheok Tour",
+  "description": "비공식 팬 프로젝트 - 고척 스카이돔 3D 탐험",
   "start_url": "/",
-  "display": "standalone",
-  "background_color": "#f4f1e8",
-  "theme_color": "#1f3a34",
-  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+  "display": "fullscreen",
+  "background_color": "#14060c",
+  "theme_color": "#14060c",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "orientation": "any"
 }
